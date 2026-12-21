@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CamoRa — Sewa Kamera iOS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Bingkai iPhone 16 (393 × 852 px) -->
+  <div class="iphone-frame">
+    <!-- Status Bar & Dynamic Island -->
+    <div class="status-bar">
+      <span class="time">09:41</span>
+      <div class="dynamic-island"></div>
+      <div class="status-icons">
+        <span>5G</span>
+        <span class="battery">100%</span>
+      </div>
+    </div>
+
+    <!-- Splash Screen / Welcome Animation -->
+    <div id="splash-screen" class="splash-screen">
+      <div class="splash-glow"></div>
+      <div class="splash-logo">
+        <svg width="74" height="74" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="18" fill="#24364B"/>
+          <path d="M18 24H24L27 19H37L40 24H46C48.2091 24 50 25.7909 50 28V43C50 45.2091 48.2091 47 46 47H18C15.7909 47 14 45.2091 14 43V28C14 25.7909 15.7909 24 18 24Z" stroke="#E8DFD1" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="32" cy="35.5" r="7.5" stroke="#E8DFD1" stroke-width="3"/>
+          <circle cx="43.5" cy="29.5" r="1.5" fill="#E8DFD1"/>
+        </svg>
+      </div>
+      <h1>CamoRa</h1>
+      <p>Capture every moment</p>
+      <div class="splash-loader"><div class="splash-bar"></div></div>
+    </div>
+
+    <!-- Layar Aplikasi -->
+    <div class="app-screen">
+
+      <!-- VIEW: LOGIN / REGISTER -->
+      <section id="view-auth" class="view">
+        <div class="auth-wrap">
+          <div class="brand-center">
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="18" fill="#24364B"/>
+              <path d="M18 24H24L27 19H37L40 24H46C48.2091 24 50 25.7909 50 28V43C50 45.2091 48.2091 47 46 47H18C15.7909 47 14 45.2091 14 43V28C14 25.7909 15.7909 24 18 24Z" stroke="#E8DFD1" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="32" cy="35.5" r="7.5" stroke="#E8DFD1" stroke-width="3"/>
+              <circle cx="43.5" cy="29.5" r="1.5" fill="#E8DFD1"/>
+            </svg>
+            <h1>CamoRa</h1>
+            <p>Sewa kamera Canon & Fujifilm mudah, cepat, dan terpercaya.</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button id="tab-login" class="active" onclick="switchAuthTab('login')">Masuk</button>
+            <button id="tab-register" onclick="switchAuthTab('register')">Daftar</button>
+          </div>
+
+          <form onsubmit="handleAuth(event)">
+            <div class="input-group" id="group-name" style="display:none;">
+              <label>Nama Lengkap</label>
+              <input type="text" id="auth-name" placeholder="Nama lengkap Anda" />
+            </div>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" id="auth-email" required value="user@camora.id" />
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" id="auth-pass" required value="123456" />
+            </div>
+            <button type="submit" class="btn-primary" id="auth-btn">Masuk ke CamoRa</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW: HOME -->
+      <section id="view-home" class="view">
+        <header class="app-header">
+          <div class="brand-row">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="16" fill="#24364B"/>
+              <path d="M18 24H24L27 19H37L40 24H46C48.2091 24 50 25.7909 50 28V43C50 45.2091 48.2091 47 46 47H18C15.7909 47 14 45.2091 14 43V28C14 25.7909 15.7909 24 18 24Z" stroke="#E8DFD1" stroke-width="3.5"/>
+              <circle cx="32" cy="35.5" r="7" stroke="#E8DFD1" stroke-width="3.5"/>
+            </svg>
+            <span>CamoRa</span>
+          </div>
+          <button class="icon-btn badge-wrap" onclick="showView('cart')" aria-label="Keranjang">
+            🛒<span class="badge" id="badge-home">0</span>
+          </button>
+        </header>
+
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Cari Canon 60D, Fujifilm XA 5..." oninput="handleSearch(this.value)" />
+        </div>
+
+        <div class="pills" id="home-filters"></div>
+
+        <div class="hero-card shimmer">
+          <span class="hero-tag">Promo Spesial</span>
+          <h2>Sewa Kamera<br/>Lebih Hemat 10%</h2>
+          <p>Berlaku otomatis untuk durasi sewa lebih dari 3 hari.</p>
+          <button class="btn-cream" onclick="showView('catalog')">Lihat 12 Kamera →</button>
+        </div>
+
+        <div class="section-head">
+          <h3>Rekomendasi Kamera</h3>
+          <button onclick="showView('catalog')">Semua →</button>
+        </div>
+
+        <div class="product-grid" id="home-grid"></div>
+      </section>
+
+      <!-- VIEW: KATALOG (12 KAMERA) -->
+      <section id="view-catalog" class="view">
+        <header class="app-header">
+          <h2>Katalog (12 Kamera)</h2>
+          <button class="icon-btn badge-wrap" onclick="showView('cart')">
+            🛒<span class="badge" id="badge-catalog">0</span>
+          </button>
+        </header>
+        <div class="pills" id="catalog-filters"></div>
+        <div class="product-grid" id="catalog-grid"></div>
+      </section>
+
+      <!-- VIEW: DETAIL KAMERA -->
+      <section id="view-detail" class="view">
+        <header class="app-header">
+          <button class="icon-btn" onclick="goBack()">←</button>
+          <h2 style="font-size:15px;">Detail Kamera</h2>
+          <button class="icon-btn" id="detail-fav-btn" onclick="toggleFavoriteCurrent()">🤍</button>
+        </header>
+        <div id="detail-content"></div>
+      </section>
+
+      <!-- VIEW: KERANJANG & CHECKOUT -->
+      <section id="view-cart" class="view">
+        <header class="app-header">
+          <button class="icon-btn" onclick="showView('catalog')">←</button>
+          <h2>Keranjang</h2>
+          <div style="width:38px;"></div>
+        </header>
+        <div id="cart-content"></div>
+      </section>
+
+      <!-- VIEW: PEMBAYARAN -->
+      <section id="view-payment" class="view">
+        <header class="app-header">
+          <button class="icon-btn" onclick="showView('profile')">←</button>
+          <h2>Pembayaran</h2>
+          <div style="width:38px;"></div>
+        </header>
+        <div id="payment-content"></div>
+      </section>
+
+      <!-- VIEW: FAVORIT -->
+      <section id="view-favorites" class="view">
+        <header class="app-header">
+          <h2>Favorit Saya</h2>
+          <button class="icon-btn badge-wrap" onclick="showView('cart')">
+            🛒<span class="badge" id="badge-fav">0</span>
+          </button>
+        </header>
+        <div class="product-grid" id="favorites-grid"></div>
+        <div id="favorites-empty" class="empty-state" style="display:none;">
+          <p>Belum ada kamera favorit.</p>
+          <button class="btn-primary" onclick="showView('catalog')">Jelajahi Kamera</button>
+        </div>
+      </section>
+
+      <!-- VIEW: PROFIL LENGKAP & RIWAYAT -->
+      <section id="view-profile" class="view">
+        <header class="app-header">
+          <h2>Profil Saya</h2>
+          <button class="text-danger" onclick="logout()">Keluar</button>
+        </header>
+
+        <!-- Kartu Member + Statistik -->
+        <div class="profile-hero shimmer">
+          <div class="profile-top">
+            <div class="avatar" id="profile-avatar">C</div>
+            <div>
+              <span class="member-badge">Member CamoRa</span>
+              <h3 id="profile-name">User CamoRa</h3>
+              <p id="profile-email">user@camora.id</p>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-box">
+              <strong id="stat-orders">0</strong>
+              <span>Pesanan</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-favs">0</strong>
+              <span>Favorit</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-points">0</strong>
+              <span>Poin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Pengaturan Ala Aplikasi Besar -->
+        <div class="menu-group">
+          <button class="menu-row" onclick="openSheet('edit-profile')">
+            <span class="menu-ic">👤</span>
+            <span class="menu-text"><strong>Edit Profil</strong><small>Ubah nama, email & WhatsApp</small></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" onclick="openSheet('kyc')">
+            <span class="menu-ic">🪪</span>
+            <span class="menu-text"><strong>Verifikasi KTP / SIM</strong><small id="kyc-status-text">Belum diverifikasi</small></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" onclick="openSheet('address')">
+            <span class="menu-ic">📍</span>
+            <span class="menu-text"><strong>Alamat Pick-up / Antar</strong><small id="addr-preview">Atur lokasi pengiriman</small></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" onclick="openSheet('voucher')">
+            <span class="menu-ic">🎟️</span>
+            <span class="menu-text"><strong>Voucher & Promo</strong><small>Diskon sewa & cashback</small></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" onclick="openSheet('faq')">
+            <span class="menu-ic">💬</span>
+            <span class="menu-text"><strong>Pusat Bantuan / FAQ</strong><small>Syarat sewa & kontak CS</small></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" onclick="openSheet('notif')">
+            <span class="menu-ic">🔔</span>
+            <span class="menu-text"><strong>Pengaturan Notifikasi</strong><small>Promo & status pesanan</small></span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+
+        <!-- Riwayat Pesanan Terfilter -->
+        <div class="section-head" style="margin-top:16px;">
+          <h3>Riwayat Pesanan</h3>
+        </div>
+        <div class="pills" id="order-filters"></div>
+        <div id="orders-list"></div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Sheet Interaktif (Untuk Menu Profil) -->
+    <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeSheet()"></div>
+    <div id="bottom-sheet" class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="sheet-title">Menu</h3>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeSheet()">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+
+    <!-- Floating Bottom Tab Bar (5 Tab) -->
+    <nav class="tab-bar" id="bottom-nav" style="display:none;">
+      <button class="tab-item active" data-tab="home" onclick="showView('home')">
+        <span class="t-icon">🏠</span><span>Home</span>
+      </button>
+      <button class="tab-item" data-tab="catalog" onclick="showView('catalog')">
+        <span class="t-icon">▦</span><span>Katalog</span>
+      </button>
+      <button class="tab-item badge-wrap" data-tab="cart" onclick="showView('cart')">
+        <span class="t-icon">🛒</span><span>Keranjang</span>
+        <span class="tab-badge" id="badge-tab">0</span>
+      </button>
+      <button class="tab-item" data-tab="favorites" onclick="showView('favorites')">
+        <span class="t-icon">♡</span><span>Favorit</span>
+      </button>
+      <button class="tab-item" data-tab="profile" onclick="showView('profile')">
+        <span class="t-icon">👤</span><span>Profil</span>
+      </button>
+    </nav>
+
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast">
+    <span id="toast-msg"></span>
+    <button id="toast-action" class="toast-btn" style="display:none;" onclick="showView('cart'); hideToast();">Buka</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
