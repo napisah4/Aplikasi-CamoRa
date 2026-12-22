@@ -1,17 +1,18 @@
 // ===== 12 UNIT KAMERA + PATH FOTO LOKAL (AUTO FALLBACK KE SVG) =====
+// ===== 12 UNIT KAMERA + PATH FOTO LOKAL (AUTO FALLBACK KE SVG) =====
 const CAMERAS = [
-  { id: 'cam-1',  name: 'Canon 60D',        brand: 'Canon',    type: 'DSLR',       price: 110000, rating: 4.8, img: 'images/canon-60d.jpg',   specs: ['18MP APS-C CMOS', 'Layar Flip LCD', 'Full HD 1080p'] },
-  { id: 'cam-2',  name: 'Canon 800D #1',    brand: 'Canon',    type: 'DSLR',       price: 135000, rating: 4.9, img: 'images/canon-800d.jpg',  specs: ['24.2MP Dual Pixel AF', '45-Point Cross-Type', 'Wi-Fi / Bluetooth'] },
-  { id: 'cam-3',  name: 'Canon 750D #1',    brand: 'Canon',    type: 'DSLR',       price: 125000, rating: 4.8, img: 'images/canon-750d.jpg',  specs: ['24.2MP APS-C', 'Hybrid CMOS AF III', 'Touchscreen Flip'] },
-  { id: 'cam-4',  name: 'Canon 1300D',      brand: 'Canon',    type: 'DSLR',       price: 95000,  rating: 4.7, img: 'images/canon-1300d.jpg', specs: ['18MP APS-C', 'Wi-Fi & NFC', 'Cocok untuk Pemula'] },
-  { id: 'cam-5',  name: 'Canon 1200D',      brand: 'Canon',    type: 'DSLR',       price: 90000,  rating: 4.6, img: 'images/canon-1200d.jpg', specs: ['18MP APS-C', 'DIGIC 4 Processor', 'Full HD Video'] },
-  { id: 'cam-6',  name: 'Fujifilm XA 5 #1', brand: 'Fujifilm', type: 'Mirrorless', price: 145000, rating: 4.9, img: 'images/fuji-xa5.jpg',    specs: ['24.2MP Sensor', '4K Video Recording', 'Desain Retro Estetik'] },
-  { id: 'cam-7',  name: 'Fujifilm XA 3',    brand: 'Fujifilm', type: 'Mirrorless', price: 125000, rating: 4.8, img: 'images/fuji-xa3.jpg',    specs: ['24.2MP APS-C', 'Layar Lipat 180°', 'Film Simulation'] },
-  { id: 'cam-8',  name: 'Canon M10 #1',     brand: 'Canon',    type: 'Mirrorless', price: 115000, rating: 4.8, img: 'images/canon-m10.jpg',   specs: ['18MP APS-C', 'Ringkas & Ringan', 'Wi-Fi Instant Share'] },
-  { id: 'cam-9',  name: 'Canon 800D #2',    brand: 'Canon',    type: 'DSLR',       price: 135000, rating: 4.9, img: 'images/canon-800d.jpg',  specs: ['24.2MP Dual Pixel AF', 'Mic Input 3.5mm', 'Unit Cadangan #2'] },
-  { id: 'cam-10', name: 'Canon 750D #2',    brand: 'Canon',    type: 'DSLR',       price: 125000, rating: 4.8, img: 'images/canon-750d.jpg',  specs: ['24.2MP APS-C', 'Full HD 1080p', 'Unit Cadangan #2'] },
-  { id: 'cam-11', name: 'Fujifilm XA 5 #2', brand: 'Fujifilm', type: 'Mirrorless', price: 145000, rating: 4.9, img: 'images/fuji-xa5.jpg',    specs: ['24.2MP Sensor', 'Selfie LCD 180°', 'Unit Cadangan #2'] },
-  { id: 'cam-12', name: 'Canon M10 #2',     brand: 'Canon',    type: 'Mirrorless', price: 115000, rating: 4.8, img: 'images/canon-m10.jpg',   specs: ['18MP APS-C', 'Portable Vlog Ready', 'Unit Cadangan #2'] }
+  { id: 'cam-1',  name: 'Canon 60D',        brand: 'Canon',    type: 'DSLR',       price: 110000, rating: 4.8, img: 'images/canon-60d.jpg',    specs: ['18MP APS-C CMOS', 'Layar Flip LCD', 'Full HD 1080p'] },
+  { id: 'cam-2',  name: 'Canon 800D #1',    brand: 'Canon',    type: 'DSLR',       price: 135000, rating: 4.9, img: 'images/canon-800d-1.jpg', specs: ['24.2MP Dual Pixel AF', '45-Point Cross-Type', 'Wi-Fi / Bluetooth'] },
+  { id: 'cam-3',  name: 'Canon 750D #1',    brand: 'Canon',    type: 'DSLR',       price: 125000, rating: 4.8, img: 'images/canon-750d-1.jpg', specs: ['24.2MP APS-C', 'Hybrid CMOS AF III', 'Touchscreen Flip'] },
+  { id: 'cam-4',  name: 'Canon 1300D',      brand: 'Canon',    type: 'DSLR',       price: 95000,  rating: 4.7, img: 'images/canon-1300d.jpg',  specs: ['18MP APS-C', 'Wi-Fi & NFC', 'Cocok untuk Pemula'] },
+  { id: 'cam-5',  name: 'Canon 1200D',      brand: 'Canon',    type: 'DSLR',       price: 90000,  rating: 4.6, img: 'images/canon-1200d.jpg',  specs: ['18MP APS-C', 'DIGIC 4 Processor', 'Full HD Video'] },
+  { id: 'cam-6',  name: 'Fujifilm XA 5 #1', brand: 'Fujifilm', type: 'Mirrorless', price: 145000, rating: 4.9, img: 'images/fuji-xa5-1.jpg',   specs: ['24.2MP Sensor', '4K Video Recording', 'Desain Retro Estetik'] },
+  { id: 'cam-7',  name: 'Fujifilm XA 3',    brand: 'Fujifilm', type: 'Mirrorless', price: 125000, rating: 4.8, img: 'images/fuji-xa3.jpg',     specs: ['24.2MP APS-C', 'Layar Lipat 180°', 'Film Simulation'] },
+  { id: 'cam-8',  name: 'Canon M10 #1',     brand: 'Canon',    type: 'Mirrorless', price: 115000, rating: 4.8, img: 'images/canon-m10-1.jpg',  specs: ['18MP APS-C', 'Ringkas & Ringan', 'Wi-Fi Instant Share'] },
+  { id: 'cam-9',  name: 'Canon 800D #2',    brand: 'Canon',    type: 'DSLR',       price: 135000, rating: 4.9, img: 'images/canon-800d-2.jpg', specs: ['24.2MP Dual Pixel AF', 'Mic Input 3.5mm', 'Unit Cadangan #2'] },
+  { id: 'cam-10', name: 'Canon 750D #2',    brand: 'Canon',    type: 'DSLR',       price: 125000, rating: 4.8, img: 'images/canon-750d-2.jpg', specs: ['24.2MP APS-C', 'Full HD 1080p', 'Unit Cadangan #2'] },
+  { id: 'cam-11', name: 'Fujifilm XA 5 #2', brand: 'Fujifilm', type: 'Mirrorless', price: 145000, rating: 4.9, img: 'images/fuji-xa5-2.jpg',   specs: ['24.2MP Sensor', 'Selfie LCD 180°', 'Unit Cadangan #2'] },
+  { id: 'cam-12', name: 'Canon M10 #2',     brand: 'Canon',    type: 'Mirrorless', price: 115000, rating: 4.8, img: 'images/canon-m10-2.jpg',  specs: ['18MP APS-C', 'Portable Vlog Ready', 'Unit Cadangan #2'] }
 ];
 
 const FILTERS = ['Semua', 'Canon', 'Fujifilm', 'DSLR', 'Mirrorless'];
